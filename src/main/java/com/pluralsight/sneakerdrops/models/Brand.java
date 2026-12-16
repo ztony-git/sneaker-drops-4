@@ -3,6 +3,7 @@ package com.pluralsight.sneakerdrops.models;
 import jakarta.persistence.*;
 
 @Entity
+@Table(name = "brands")
 public class Brand {
 
     @Id
