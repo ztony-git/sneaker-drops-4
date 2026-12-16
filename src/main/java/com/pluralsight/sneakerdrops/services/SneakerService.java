@@ -1,6 +1,7 @@
 package com.pluralsight.sneakerdrops.services;
 
 import com.pluralsight.sneakerdrops.models.Sneaker;
+import com.pluralsight.sneakerdrops.repository.SneakerRepository;
 import org.springframework.stereotype.Service;
 
 import java.math.BigDecimal;
@@ -9,14 +10,17 @@ import java.util.List;
 
 @Service
 public class SneakerService {
-    public List<Sneaker> getAll() {
-        List<Sneaker> sneakers = new ArrayList<>();
-        sneakers.add(new Sneaker(1, "Nike", "Air Max 90", new BigDecimal("130.00"), 2020, false));
-        sneakers.add(new Sneaker(2, "Nike", "Air Jordan 1 High", new BigDecimal("180.00"), 2022, false));
-        sneakers.add(new Sneaker(3, "Lacoste", "Carnaby", new BigDecimal("100.00"), 2023, false));
-        sneakers.add(new Sneaker(4, "New Balance", "990", new BigDecimal("200.00"), 2023, false));
-        sneakers.add(new Sneaker(5, "Fila", "Disruptor", new BigDecimal("150.00"), 2024, false));
+    private SneakerRepository sneakerRepository;
 
-        return sneakers;
+    public SneakerService(SneakerRepository sneakerRepository) {
+        this.sneakerRepository = sneakerRepository;
+    }
+
+    public List<Sneaker> getAll() {
+        return sneakerRepository.findAll();
+    }
+
+    public Sneaker getById(int id) {
+        return sneakerRepository.findById(id).orElse(null);
     }
 }
