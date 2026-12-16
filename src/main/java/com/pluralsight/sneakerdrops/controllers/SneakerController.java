@@ -27,6 +27,10 @@ public class SneakerController {
 
     @GetMapping("/{id}")
     public Sneaker getById(@PathVariable int id) {
+        if (id <= 0) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Sneaker id can't be negative");
+        }
+
         Sneaker sneaker = sneakerService.getById(id);
 
         if (sneaker == null) {
